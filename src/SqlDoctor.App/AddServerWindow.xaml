@@ -22,6 +22,18 @@
                               Text="localhost" Height="36" Padding="7,4" Background="#121D28"
                               Foreground="#F1F5F9" BorderBrush="#304455" FontSize="11"
                               SelectionChanged="ServerAddressBox_SelectionChanged">
+                        <ComboBox.Resources>
+                            <!-- The editable ComboBox uses an internal TextBox; style it explicitly
+                                 so Windows' light theme does not render white text on a white field. -->
+                            <Style TargetType="{x:Type TextBox}">
+                                <Setter Property="Background" Value="#121D28"/>
+                                <Setter Property="Foreground" Value="#F1F5F9"/>
+                                <Setter Property="CaretBrush" Value="#F1F5F9"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Padding" Value="7,5"/>
+                                <Setter Property="FontSize" Value="11"/>
+                            </Style>
+                        </ComboBox.Resources>
                         <ComboBox.ItemContainerStyle>
                             <Style TargetType="ComboBoxItem">
                                 <Setter Property="Background" Value="#121D28"/>

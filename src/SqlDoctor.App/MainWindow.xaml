@@ -8,7 +8,7 @@
         Background="{StaticResource AppBackground}"
         Foreground="{StaticResource TextPrimary}"
         FontFamily="Segoe UI"
-        WindowStyle="None"
+        WindowStyle="SingleBorderWindow"
         ResizeMode="CanResize"
         AllowsTransparency="False">
     <Border BorderBrush="#263746" BorderThickness="1">
@@ -33,12 +33,12 @@
                                 </Viewbox>
                             </Border>
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
-                                <TextBlock Text="SQL DOCTOR" FontSize="15" FontWeight="Bold" CharacterSpacing="1.2"/>
-                                <TextBlock Text="DATABASE INTELLIGENCE" FontSize="8" Foreground="#718596" CharacterSpacing="1.1" Margin="0,3,0,0"/>
+                                <TextBlock Text="SQL DOCTOR" FontSize="15" FontWeight="Bold"/>
+                                <TextBlock Text="DATABASE INTELLIGENCE" FontSize="8" Foreground="#718596" Margin="0,3,0,0"/>
                             </StackPanel>
                         </Grid>
 
-                        <TextBlock Text="WORKSPACE" Foreground="#607486" FontSize="10" FontWeight="Bold" CharacterSpacing="1.4" Margin="22,0,0,9"/>
+                        <TextBlock Text="WORKSPACE" Foreground="#607486" FontSize="10" FontWeight="Bold" Margin="22,0,0,9"/>
                         <Button Style="{StaticResource NavButton}" Background="#18362F" Foreground="#54DDA4" Margin="12,2,12,2" Tag="Dashboard">
                             <StackPanel Orientation="Horizontal"><TextBlock Text="▦" Width="28" FontSize="16"/><TextBlock Text="Dashboard"/></StackPanel>
                         </Button>
@@ -55,7 +55,7 @@
                             <StackPanel Orientation="Horizontal"><TextBlock Text="⌘" Width="28" FontSize="16"/><TextBlock Text="Query Analyzer"/></StackPanel>
                         </Button>
 
-                        <TextBlock Text="DIAGNOSTICS" Foreground="#607486" FontSize="10" FontWeight="Bold" CharacterSpacing="1.4" Margin="22,27,0,9"/>
+                        <TextBlock Text="DIAGNOSTICS" Foreground="#607486" FontSize="10" FontWeight="Bold" Margin="22,27,0,9"/>
                         <Button Style="{StaticResource NavButton}" Margin="12,2" Tag="Health Checks">
                             <StackPanel Orientation="Horizontal"><TextBlock Text="♡" Width="28" FontSize="17"/><TextBlock Text="Health Checks"/></StackPanel>
                         </Button>
@@ -66,7 +66,7 @@
                             <StackPanel Orientation="Horizontal"><TextBlock Text="⟲" Width="28" FontSize="17"/><TextBlock Text="Backup Monitor"/></StackPanel>
                         </Button>
 
-                        <TextBlock Text="INSIGHTS" Foreground="#607486" FontSize="10" FontWeight="Bold" CharacterSpacing="1.4" Margin="22,27,0,9"/>
+                        <TextBlock Text="INSIGHTS" Foreground="#607486" FontSize="10" FontWeight="Bold" Margin="22,27,0,9"/>
                         <Button Style="{StaticResource NavButton}" Margin="12,2" Tag="Reports">
                             <StackPanel Orientation="Horizontal"><TextBlock Text="▧" Width="28" FontSize="16"/><TextBlock Text="Reports"/></StackPanel>
                         </Button>
@@ -77,7 +77,7 @@
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
                                     <Ellipse Width="7" Height="7" Fill="#28C987" VerticalAlignment="Center"/>
-                                    <TextBlock Text="  SYSTEM STATUS" Foreground="#A8B8C5" FontSize="9" FontWeight="Bold" CharacterSpacing="1"/>
+                                    <TextBlock Text="  SYSTEM STATUS" Foreground="#A8B8C5" FontSize="9" FontWeight="Bold"/>
                                 </StackPanel>
                                 <TextBlock Text="All services operational" FontSize="11" Foreground="#E0E9EF"/>
                                 <TextBlock Text="UI preview · Demo data" FontSize="9" Foreground="#718596" Margin="0,4,0,0"/>
@@ -169,7 +169,7 @@
                             <Border Style="{StaticResource MetricCard}" Margin="0,0,12,0">
                                 <StackPanel>
                                     <DockPanel>
-                                        <TextBlock Text="HEALTH SCORE" Foreground="#8293A5" FontSize="9" FontWeight="Bold" CharacterSpacing="1"/>
+                                        <TextBlock Text="HEALTH SCORE" Foreground="#8293A5" FontSize="9" FontWeight="Bold"/>
                                         <Border Background="#173B32" CornerRadius="5" Padding="6,3" DockPanel.Dock="Right"><TextBlock Text="GOOD" Foreground="#56DCA5" FontSize="8" FontWeight="Bold"/></Border>
                                     </DockPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,13,0,7">
@@ -182,7 +182,7 @@
                             </Border>
                             <Border Style="{StaticResource MetricCard}" Margin="0,0,12,0">
                                 <StackPanel>
-                                    <DockPanel><TextBlock Text="SQL INSTANCES" Foreground="#8293A5" FontSize="9" FontWeight="Bold" CharacterSpacing="1"/><TextBlock Text="▤" Foreground="#45B9D8" FontSize="16" DockPanel.Dock="Right"/></DockPanel>
+                                    <DockPanel><TextBlock Text="SQL INSTANCES" Foreground="#8293A5" FontSize="9" FontWeight="Bold"/><TextBlock Text="▤" Foreground="#45B9D8" FontSize="16" DockPanel.Dock="Right"/></DockPanel>
                                     <TextBlock Text="02" FontSize="31" FontWeight="SemiBold" Margin="0,13,0,7"/>
                                     <TextBlock Text="2 online · 0 offline" Foreground="#8293A5" FontSize="9"/>
                                     <TextBlock Text="All instances reachable" Foreground="#55D69E" FontSize="9" Margin="0,9,0,0"/>
@@ -190,7 +190,7 @@
                             </Border>
                             <Border Style="{StaticResource MetricCard}" Margin="0,0,12,0">
                                 <StackPanel>
-                                    <DockPanel><TextBlock Text="DATABASES" Foreground="#8293A5" FontSize="9" FontWeight="Bold" CharacterSpacing="1"/><TextBlock Text="▥" Foreground="#9C8AF4" FontSize="16" DockPanel.Dock="Right"/></DockPanel>
+                                    <DockPanel><TextBlock Text="DATABASES" Foreground="#8293A5" FontSize="9" FontWeight="Bold"/><TextBlock Text="▥" Foreground="#9C8AF4" FontSize="16" DockPanel.Dock="Right"/></DockPanel>
                                     <TextBlock Text="18" FontSize="31" FontWeight="SemiBold" Margin="0,13,0,7"/>
                                     <TextBlock Text="Across monitored instances" Foreground="#8293A5" FontSize="9"/>
                                     <TextBlock Text="16 online · 2 system" Foreground="#B2A5F5" FontSize="9" Margin="0,9,0,0"/>
@@ -198,7 +198,7 @@
                             </Border>
                             <Border Style="{StaticResource MetricCard}" Margin="0">
                                 <StackPanel>
-                                    <DockPanel><TextBlock Text="OPEN ALERTS" Foreground="#8293A5" FontSize="9" FontWeight="Bold" CharacterSpacing="1"/><TextBlock Text="⚑" Foreground="#E8B45A" FontSize="15" DockPanel.Dock="Right"/></DockPanel>
+                                    <DockPanel><TextBlock Text="OPEN ALERTS" Foreground="#8293A5" FontSize="9" FontWeight="Bold"/><TextBlock Text="⚑" Foreground="#E8B45A" FontSize="15" DockPanel.Dock="Right"/></DockPanel>
                                     <TextBlock Text="03" FontSize="31" FontWeight="SemiBold" Margin="0,13,0,7"/>
                                     <TextBlock Text="1 warning · 2 informational" Foreground="#8293A5" FontSize="9"/>
                                     <TextBlock Text="No critical alerts" Foreground="#55D69E" FontSize="9" Margin="0,9,0,0"/>
@@ -212,6 +212,7 @@
                             <Border Style="{StaticResource MetricCard}" Margin="0,0,12,0">
                                 <StackPanel>
                                     <Grid Margin="0,0,0,18">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel>
                                             <TextBlock Text="Performance overview" FontSize="14" FontWeight="SemiBold"/>
                                             <TextBlock Text="Resource utilization · Last 60 minutes" FontSize="10" Foreground="#8293A5" Margin="0,5,0,0"/>
@@ -251,7 +252,7 @@
                                     <Grid Margin="0,0,0,17">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel>
-                                            <TextBlock Text="CPU USAGE" FontSize="9" Foreground="#8293A5" FontWeight="Bold" CharacterSpacing="0.8"/>
+                                            <TextBlock Text="CPU USAGE" FontSize="9" Foreground="#8293A5" FontWeight="Bold"/>
                                             <TextBlock Text="28%" FontSize="22" FontWeight="SemiBold" Margin="0,5,0,8"/>
                                             <ProgressBar Value="28" Maximum="100" Height="6" Background="#263744" Foreground="#37B9D8" BorderThickness="0"/>
                                         </StackPanel>
@@ -261,7 +262,7 @@
                                     <Grid>
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel>
-                                            <TextBlock Text="MEMORY USAGE" FontSize="9" Foreground="#8293A5" FontWeight="Bold" CharacterSpacing="0.8"/>
+                                            <TextBlock Text="MEMORY USAGE" FontSize="9" Foreground="#8293A5" FontWeight="Bold"/>
                                             <TextBlock Text="64%" FontSize="22" FontWeight="SemiBold" Margin="0,5,0,8"/>
                                             <ProgressBar Value="64" Maximum="100" Height="6" Background="#263744" Foreground="#35CA8C" BorderThickness="0"/>
                                         </StackPanel>
@@ -278,6 +279,7 @@
                             <Border Style="{StaticResource MetricCard}" Margin="0,0,12,0">
                                 <StackPanel>
                                     <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <TextBlock Text="Monitored servers" FontSize="14" FontWeight="SemiBold"/>
                                         <TextBlock Grid.Column="1" Text="VIEW ALL  →" Foreground="#51D7A0" FontSize="9" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
@@ -312,6 +314,7 @@
                             <Border Grid.Column="1" Style="{StaticResource MetricCard}" Margin="0">
                                 <StackPanel>
                                     <Grid Margin="0,0,0,13">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <TextBlock Text="Recent findings" FontSize="14" FontWeight="SemiBold"/>
                                         <TextBlock Grid.Column="1" Text="ALL ALERTS  →" Foreground="#51D7A0" FontSize="9" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>

@@ -13,8 +13,8 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
-        _servers.Add(new ServerEntry("SQL-PROD-01", "192.168.1.20\\MSSQLSERVER", "SQL Server 2022", "Production", "ONLINE", "Just now"));
-        _servers.Add(new ServerEntry("SQL-REPORTS-02", "192.168.1.35\\REPORTS", "SQL Server 2019", "Reporting", "ONLINE", "2 min ago"));
+        _servers.Add(new ServerEntry("SQL-PROD-01", "192.168.1.20\\MSSQLSERVER", "SQL Server 2022", "ONLINE", "Just now"));
+        _servers.Add(new ServerEntry("SQL-REPORTS-02", "192.168.1.35\\REPORTS", "SQL Server 2019", "ONLINE", "2 min ago"));
         RefreshServerList();
     }
 
@@ -94,8 +94,7 @@ public partial class MainWindow : Window
         foreach (var server in _servers.Where(s =>
                      string.IsNullOrWhiteSpace(query) ||
                      s.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                     s.Address.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                     s.Environment.Contains(query, StringComparison.OrdinalIgnoreCase)))
+                     s.Address.Contains(query, StringComparison.OrdinalIgnoreCase)))
         {
             _visibleServers.Add(server);
         }
@@ -112,12 +111,11 @@ public partial class MainWindow : Window
 
 public sealed class ServerEntry
 {
-    public ServerEntry(string name, string address, string version, string environment, string status, string lastChecked)
+    public ServerEntry(string name, string address, string version, string status, string lastChecked)
     {
         Name = name;
         Address = address;
         Version = version;
-        Environment = environment;
         Status = status;
         LastChecked = lastChecked;
     }
@@ -125,7 +123,6 @@ public sealed class ServerEntry
     public string Name { get; }
     public string Address { get; }
     public string Version { get; }
-    public string Environment { get; }
     public string Status { get; }
     public string LastChecked { get; }
 }

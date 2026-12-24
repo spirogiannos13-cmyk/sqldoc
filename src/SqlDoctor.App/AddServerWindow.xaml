@@ -18,35 +18,28 @@
                 <TextBlock Text="Server address" FontSize="10" Foreground="#AFC0CD" Margin="0,14,0,6"/>
                 <Grid>
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                    <ComboBox x:Name="ServerAddressBox" IsEditable="True" IsTextSearchEnabled="True"
-                              Text="localhost" Height="36" Padding="7,4" Background="#121D28"
-                              Foreground="#F1F5F9" BorderBrush="#304455" FontSize="11"
-                              SelectionChanged="ServerAddressBox_SelectionChanged">
-                        <ComboBox.Resources>
-                            <!-- The editable ComboBox uses an internal TextBox; style it explicitly
-                                 so Windows' light theme does not render white text on a white field. -->
-                            <Style TargetType="{x:Type TextBox}">
-                                <Setter Property="Background" Value="#121D28"/>
-                                <Setter Property="Foreground" Value="#F1F5F9"/>
-                                <Setter Property="CaretBrush" Value="#F1F5F9"/>
-                                <Setter Property="BorderThickness" Value="0"/>
-                                <Setter Property="Padding" Value="7,5"/>
-                                <Setter Property="FontSize" Value="11"/>
-                            </Style>
-                        </ComboBox.Resources>
-                        <ComboBox.ItemContainerStyle>
-                            <Style TargetType="ComboBoxItem">
-                                <Setter Property="Background" Value="#121D28"/>
-                                <Setter Property="Foreground" Value="#F1F5F9"/>
-                                <Setter Property="Padding" Value="9,7"/>
-                            </Style>
-                        </ComboBox.ItemContainerStyle>
-                    </ComboBox>
+                    <TextBox x:Name="ServerAddressBox" Text="localhost" Height="36" Padding="10,7"
+                             Background="#121D28" Foreground="#F1F5F9" CaretBrush="#F1F5F9"
+                             BorderBrush="#304455" FontSize="11" VerticalContentAlignment="Center"/>
                     <Button Grid.Column="1" Content="↻  Find servers" Margin="8,0,0,0"
                             Style="{StaticResource SmallActionButton}" Click="DiscoverServers_Click"/>
                 </Grid>
-                <TextBlock x:Name="DiscoveryStatusText" Text="Searching for visible SQL Server instances…" 
+                <TextBlock x:Name="DiscoveryStatusText" Text="Searching for visible SQL Server instances…"
                            FontSize="9" Foreground="#8293A5" Margin="0,6,0,0"/>
+                <ListBox x:Name="DiscoveredServersList" Height="104" Margin="0,7,0,0"
+                         Visibility="Collapsed" Background="#121D28" Foreground="#F1F5F9"
+                         BorderBrush="#304455" BorderThickness="1"
+                         SelectionChanged="DiscoveredServersList_SelectionChanged"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Foreground" Value="#F1F5F9"/>
+                            <Setter Property="Background" Value="#121D28"/>
+                            <Setter Property="Padding" Value="9,6"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
                 <TextBlock Text="Instance name (optional)" FontSize="10" Foreground="#AFC0CD" Margin="0,14,0,6"/>
                 <TextBox x:Name="InstanceNameBox" Height="36" Padding="10,7" Background="#121D28" Foreground="#F1F5F9" BorderBrush="#304455" FontSize="11"/>
                 <Grid Margin="0,14,0,0">

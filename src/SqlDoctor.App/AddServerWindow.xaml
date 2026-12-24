@@ -42,11 +42,10 @@
                 </ListBox>
                 <TextBlock Text="Instance name (optional)" FontSize="10" Foreground="#AFC0CD" Margin="0,14,0,6"/>
                 <TextBox x:Name="InstanceNameBox" Height="36" Padding="10,7" Background="#121D28" Foreground="#F1F5F9" BorderBrush="#304455" FontSize="11"/>
-                <Grid Margin="0,14,0,0">
-                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                    <StackPanel Margin="0,0,8,0"><TextBlock Text="Port" FontSize="10" Foreground="#AFC0CD" Margin="0,0,0,6"/><TextBox x:Name="PortBox" Text="1433" Height="36" Padding="10,7" Background="#121D28" Foreground="#F1F5F9" BorderBrush="#304455" FontSize="11"/></StackPanel>
-                    <StackPanel Grid.Column="1" Margin="8,0,0,0"><TextBlock Text="Environment" FontSize="10" Foreground="#AFC0CD" Margin="0,0,0,6"/><ComboBox x:Name="EnvironmentBox" Height="36" SelectedIndex="0" Background="#121D28" Foreground="#F1F5F9" BorderBrush="#304455" FontSize="11"><ComboBoxItem Content="Production"/><ComboBoxItem Content="Development"/><ComboBoxItem Content="Testing"/><ComboBoxItem Content="Reporting"/><ComboBoxItem Content="Other"/></ComboBox></StackPanel>
-                </Grid>
+                <StackPanel Margin="0,14,0,0">
+                    <TextBlock Text="Port" FontSize="10" Foreground="#AFC0CD" Margin="0,0,0,6"/>
+                    <TextBox x:Name="PortBox" Text="1433" Height="36" Padding="10,7" Background="#121D28" Foreground="#F1F5F9" BorderBrush="#304455" FontSize="11"/>
+                </StackPanel>
                 <Border Height="1" Background="#263744" Margin="0,22,0,18"/>
                 <TextBlock Text="AUTHENTICATION" FontSize="9" FontWeight="Bold" Foreground="#5ED9A4" Margin="0,0,0,12"/>
                 <TextBlock Text="Authentication method" FontSize="10" Foreground="#AFC0CD" Margin="0,0,0,6"/>

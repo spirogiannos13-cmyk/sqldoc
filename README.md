@@ -23,7 +23,7 @@ dotnet run --project .\src\SqlDoctor.App\SqlDoctor.App.csproj
 - Dashboard with sample health and performance metrics
 - Sidebar navigation between Dashboard and Servers
 - Server Management list with search
-- Add SQL Server dialog with display name, host, instance, port, environment, and authentication selection
+- Add SQL Server dialog with display name, host, instance, port, and authentication selection
 - Automatic discovery of visible SQL Server instances on the local network using Microsoft.Data.SqlClient / SQL Server Browser
 - Manual server-name entry remains available when discovery returns no results
 - Demo Test Connection feedback

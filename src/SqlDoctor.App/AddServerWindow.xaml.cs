@@ -7,9 +7,24 @@ public partial class AddServerWindow : Window
 {
     public ServerEntry? CreatedServer { get; private set; }
 
-    public AddServerWindow()
+    private readonly ServerEntry? _existingServer;
+
+    public AddServerWindow(ServerEntry? existingServer = null)
     {
         InitializeComponent();
+        _existingServer = existingServer;
+
+        if (_existingServer is not null)
+        {
+            Title = "Edit SQL Server";
+            DisplayNameBox.Text = _existingServer.Name;
+            ServerAddressBox.Text = _existingServer.Address;
+            InstanceNameBox.Text = string.Empty;
+            EnvironmentBox.SelectedItem = EnvironmentBox.Items
+                .OfType<ComboBoxItem>()
+                .FirstOrDefault(item => string.Equals(item.Content?.ToString(), _existingServer.Environment, StringComparison.OrdinalIgnoreCase))
+                ?? EnvironmentBox.Items[0];
+        }
     }
 
     private void AuthenticationBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -41,13 +56,17 @@ public partial class AddServerWindow : Window
         var instance = InstanceNameBox.Text.Trim();
         if (!string.IsNullOrWhiteSpace(instance))
             address += "\\" + instance;
+        if (int.TryParse(PortBox.Text, out var port) && port != 1433)
+            address += "," + port;
 
         var environment = (EnvironmentBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Other";
         var displayName = DisplayNameBox.Text.Trim();
         if (string.IsNullOrWhiteSpace(displayName))
             displayName = address;
 
-        CreatedServer = new ServerEntry(displayName, address, "Not detected", environment, "PENDING", "Not checked");
+        CreatedServer = new ServerEntry(displayName, address,
+            _existingServer?.Version ?? "Not detected", environment,
+            _existingServer?.Status ?? "PENDING", _existingServer?.LastChecked ?? "Not checked");
         DialogResult = true;
     }
 

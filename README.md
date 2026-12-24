@@ -4,7 +4,7 @@ SQL Doctor is a Windows desktop application for monitoring, diagnosing, and unde
 
 ## Current milestone: UI foundation
 
-The first milestone establishes the visual direction and the main dashboard using sample data only.
+The current branch establishes the initial WPF shell and a mock-data Server Management workflow.
 
 ### Technology
 - C# / .NET 10
@@ -18,11 +18,14 @@ Open `src/SqlDoctor.App/SqlDoctor.App.csproj` in Visual Studio 2026 or run:
 dotnet run --project .\src\SqlDoctor.App\SqlDoctor.App.csproj
 ```
 
-### Current UI
+### Implemented UI
 - Dark database-operations theme
-- Navigation shell for the planned modules
-- Environment overview and health score
-- Performance and resource panels
-- Monitored server list and recent findings
+- Dashboard with sample health and performance metrics
+- Sidebar navigation between Dashboard and Servers
+- Server Management list with search
+- Add SQL Server dialog with display name, host, instance, port, environment, and authentication selection
+- Demo Test Connection feedback
+- Add, edit, and remove server entries in the current app session
 
-All dashboard values are illustrative mock data. No SQL Server connection or diagnostic query is executed yet.
+### Important
+All server entries and dashboard values are illustrative in-memory demo data. The Test Connection action does not open a network connection or authenticate to SQL Server. Credentials are not persisted. Real SQL Server connectivity, secure credential storage, and diagnostics are planned for later milestones.

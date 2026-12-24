@@ -24,8 +24,10 @@ dotnet run --project .\src\SqlDoctor.App\SqlDoctor.App.csproj
 - Sidebar navigation between Dashboard and Servers
 - Server Management list with search
 - Add SQL Server dialog with display name, host, instance, port, environment, and authentication selection
+- Automatic discovery of visible SQL Server instances on the local network using Microsoft.Data.SqlClient / SQL Server Browser
+- Manual server-name entry remains available when discovery returns no results
 - Demo Test Connection feedback
 - Add, edit, and remove server entries in the current app session
 
 ### Important
-All server entries and dashboard values are illustrative in-memory demo data. The Test Connection action does not open a network connection or authenticate to SQL Server. Credentials are not persisted. Real SQL Server connectivity, secure credential storage, and diagnostics are planned for later milestones.
+All server entries and dashboard values are illustrative in-memory demo data. The server discovery list uses SQL Server Browser enumeration and may be incomplete. SQL Server Browser must be reachable (UDP 1434) and enabled on the relevant servers; firewall or network segmentation can prevent discovery. Discovery does not authenticate to SQL Server. The Test Connection action still does not open a database connection. Credentials are not persisted. Real SQL Server connectivity, secure credential storage, and diagnostics are planned for later milestones.

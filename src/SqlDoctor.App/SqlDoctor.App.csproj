@@ -8,4 +8,7 @@
     <RootNamespace>SqlDoctor.App</RootNamespace>
     <AssemblyName>SqlDoctor</AssemblyName>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+  </ItemGroup>
 </Project>

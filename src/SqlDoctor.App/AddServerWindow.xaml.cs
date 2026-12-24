@@ -39,10 +39,6 @@ public partial class AddServerWindow : Window
             if (commaIndex > 0 && int.TryParse(savedAddress[(commaIndex + 1)..], out var savedPort))
                 PortBox.Text = savedPort.ToString();
 
-            EnvironmentBox.SelectedItem = EnvironmentBox.Items
-                .OfType<ComboBoxItem>()
-                .FirstOrDefault(item => string.Equals(item.Content?.ToString(), _existingServer.Environment, StringComparison.OrdinalIgnoreCase))
-                ?? EnvironmentBox.Items[0];
         }
     }
 
@@ -202,13 +198,12 @@ public partial class AddServerWindow : Window
         if (int.TryParse(PortBox.Text, out var port) && port != 1433)
             address += "," + port;
 
-        var environment = (EnvironmentBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Other";
         var displayName = DisplayNameBox.Text.Trim();
         if (string.IsNullOrWhiteSpace(displayName))
             displayName = address;
 
         CreatedServer = new ServerEntry(displayName, address,
-            _existingServer?.Version ?? "Not detected", environment,
+            _existingServer?.Version ?? "Not detected",
             _existingServer?.Status ?? "PENDING", _existingServer?.LastChecked ?? "Not checked");
         DialogResult = true;
     }

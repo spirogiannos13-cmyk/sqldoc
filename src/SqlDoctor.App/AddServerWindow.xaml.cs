@@ -94,17 +94,18 @@ public partial class AddServerWindow : Window
                     .ToList();
             });
 
-            var currentText = ServerAddressBox.Text;
-            ServerAddressBox.Items.Clear();
+            DiscoveredServersList.Items.Clear();
             foreach (var item in discovered)
             {
                 var display = string.IsNullOrWhiteSpace(item.Instance)
                     ? item.Server
                     : $"{item.Server}\\{item.Instance}";
-                ServerAddressBox.Items.Add(display);
+                DiscoveredServersList.Items.Add(display);
             }
 
-            ServerAddressBox.Text = currentText;
+            DiscoveredServersList.Visibility = discovered.Count > 0
+                ? Visibility.Visible
+                : Visibility.Collapsed;
 
             if (discovered.Count == 0)
             {
@@ -114,7 +115,7 @@ public partial class AddServerWindow : Window
             }
             else
             {
-                DiscoveryStatusText.Text = $"{discovered.Count} visible SQL Server instance(s) found. Select one from the server list.";
+                DiscoveryStatusText.Text = $"{discovered.Count} visible SQL Server instance(s) found. Click one below to select it.";
                 DiscoveryStatusText.Foreground = new System.Windows.Media.SolidColorBrush(
                     (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#58DDA5"));
             }
@@ -132,9 +133,9 @@ public partial class AddServerWindow : Window
         }
     }
 
-    private void ServerAddressBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void DiscoveredServersList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_isSelectingDiscoveredServer || ServerAddressBox.SelectedItem is not string selected)
+        if (_isSelectingDiscoveredServer || DiscoveredServersList.SelectedItem is not string selected)
             return;
 
         _isSelectingDiscoveredServer = true;

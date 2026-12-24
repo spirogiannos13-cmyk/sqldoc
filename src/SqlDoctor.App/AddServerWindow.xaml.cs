@@ -156,6 +156,13 @@ public partial class AddServerWindow : Window
             if (string.IsNullOrWhiteSpace(DisplayNameBox.Text) ||
                 DisplayNameBox.Text == "My SQL Server")
                 DisplayNameBox.Text = selected;
+
+            // Collapse the discovered-instances picker after the user chooses an entry.
+            DiscoveredServersList.Visibility = Visibility.Collapsed;
+            DiscoveryStatusText.Text = $"Selected: {selected}";
+            DiscoveryStatusText.Foreground = new System.Windows.Media.SolidColorBrush(
+                (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#58DDA5"));
+            DiscoveredServersList.SelectedItem = null;
         }
         finally
         {

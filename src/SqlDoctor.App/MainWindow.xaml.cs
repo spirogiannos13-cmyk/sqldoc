@@ -51,6 +51,24 @@ public partial class MainWindow : Window
         }
     }
 
+    private void EditServer_Click(object sender, RoutedEventArgs e)
+    {
+        if (ServersList.SelectedItem is not ServerEntry selected)
+        {
+            MessageBox.Show(this, "Select a server first.", "SQL Doctor", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        var dialog = new AddServerWindow(selected) { Owner = this };
+        if (dialog.ShowDialog() == true && dialog.CreatedServer is not null)
+        {
+            var index = _servers.IndexOf(selected);
+            if (index >= 0)
+                _servers[index] = dialog.CreatedServer;
+            RefreshServerList();
+        }
+    }
+
     private void RemoveServer_Click(object sender, RoutedEventArgs e)
     {
         if (ServersList.SelectedItem is not ServerEntry selected)
